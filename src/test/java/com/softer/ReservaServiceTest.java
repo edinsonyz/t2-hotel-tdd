@@ -1,0 +1,28 @@
+package com.softer;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
+
+class ReservaServiceTest {
+
+    private ReservaRepository reservaRepository;
+    private ReservaService reservaService;
+
+    @BeforeEach
+    void setUp() {
+        reservaRepository = mock(ReservaRepository.class);
+        reservaService = new ReservaService(reservaRepository);
+    }
+
+    @Test
+    void shouldReturnRequiredFieldsErrorWhenFieldsAreBlank() {
+        String resultado = reservaService.registrarReserva("", "Carlos Perez", LocalDate.now().plusDays(1));
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+        verify(reservaRepository, never()).guardar(any());
+    }
+}
