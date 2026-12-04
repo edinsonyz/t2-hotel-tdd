@@ -25,4 +25,10 @@ class ReservaServiceTest {
         assertEquals("Debe ingresar los datos requeridos", resultado);
         verify(reservaRepository, never()).guardar(any());
     }
+    @Test
+    void shouldReturnInvalidRoomErrorWhenRoomNumberDoesNotMatchFormat() {
+        String resultado = reservaService.registrarReserva("401", "Carlos Perez", LocalDate.now().plusDays(1));
+        assertEquals("Ingrese una habitación valida", resultado);
+        verify(reservaRepository, never()).guardar(any());
+    }
 }
