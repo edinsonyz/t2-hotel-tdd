@@ -37,4 +37,11 @@ class ReservaServiceTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
         verify(reservaRepository, never()).guardar(any());
     }
+
+    @Test
+    void shouldReturnInvalidDateErrorWhenDateIsNotAfterToday() {
+        String resultado = reservaService.registrarReserva("101", "Carlos Perez", LocalDate.now());
+        assertEquals("Debe ingresar una fecha valida", resultado);
+        verify(reservaRepository, never()).guardar(any());
+    }
 }
