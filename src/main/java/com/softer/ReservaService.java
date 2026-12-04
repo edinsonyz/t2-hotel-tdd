@@ -10,7 +10,11 @@ public class ReservaService {
     }
 
     public String registrarReserva(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
-        // Fase RED del Test 1: pendiente implementar validaciones
+        if (numeroHabitacion == null || numeroHabitacion.isBlank()
+                || nombreCliente == null || nombreCliente.isBlank()
+                || fechaReserva == null) {
+            return "Debe ingresar los datos requeridos";
+        }
         return "";
     }
 }
