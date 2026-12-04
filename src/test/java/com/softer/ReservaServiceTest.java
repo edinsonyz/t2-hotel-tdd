@@ -31,4 +31,10 @@ class ReservaServiceTest {
         assertEquals("Ingrese una habitación valida", resultado);
         verify(reservaRepository, never()).guardar(any());
     }
+    @Test
+    void shouldReturnShortNameErrorWhenClientNameHasLessThanFourLetters() {
+        String resultado = reservaService.registrarReserva("101", "Ana", LocalDate.now().plusDays(1));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+        verify(reservaRepository, never()).guardar(any());
+    }
 }
