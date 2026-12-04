@@ -29,6 +29,7 @@ public class ReservaService {
             return "Debe ingresar una fecha valida";
         }
 
-        return "";
+        reservaRepository.guardar(new ReservaHabitacion(numeroHabitacion, nombreCliente, fechaReserva));
+        return "El registro ha sido exitoso";
     }
 }
