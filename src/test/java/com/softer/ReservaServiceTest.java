@@ -44,4 +44,12 @@ class ReservaServiceTest {
         assertEquals("Debe ingresar una fecha valida", resultado);
         verify(reservaRepository, never()).guardar(any());
     }
+
+    @Test
+    void shouldSaveReservationAndReturnSuccessWhenDataIsValid() {
+        LocalDate fechaManana = LocalDate.now().plusDays(1);
+        String resultado = reservaService.registrarReserva("205", "Carlos Perez", fechaManana);
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(reservaRepository, times(1)).guardar(any(ReservaHabitacion.class));
+    }
 }
