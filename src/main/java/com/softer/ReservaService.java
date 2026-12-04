@@ -20,6 +20,11 @@ public class ReservaService {
             return "Ingrese una habitación valida";
         }
 
+        long letras = nombreCliente.chars().filter(Character::isLetter).count();
+        if (letras < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
         return "";
     }
 }
